@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Resume Analyzer</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, sans-serif;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+padding:18px 40px;
+display:flex;
+justify-content:space-between;
+background:#f7f7fb;
+font-weight:600;
+z-index:10;
+}
+
+.logo{
+color:#5b5ce2;
+font-size:22px;
+}
+
+/* CENTER LAYOUT */
+
+body{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,#eef2ff,#fdf2f8);
+}
+
+/* MAIN CARD */
+
+.card{
+width:1200px;
+display:flex;
+gap:60px;
+background:white;
+padding:50px;
+border-radius:20px;
+box-shadow:0 15px 40px rgba(0,0,0,0.08);
+align-items:center;
+}
+
+/* LEFT */
+
+.left{
+flex:1;
+}
+
+.left h1{
+font-size:42px;
+color:#111827;
+margin-bottom:10px;
+}
+
+.left p{
+color:#6b7280;
+margin-bottom:30px;
+}
+
+/* DROP */
+
+.drop{
+border:2px dashed #5b5ce2;
+padding:28px;
+border-radius:12px;
+text-align:center;
+cursor:pointer;
+transition:0.3s;
+}
+
+.drop:hover{
+background:#eef2ff;
+}
+
+button{
+margin-top:18px;
+width:100%;
+padding:14px;
+border:none;
+border-radius:10px;
+background:linear-gradient(90deg,#5b5ce2,#6d28d9);
+color:white;
+font-size:16px;
+cursor:pointer;
+}
+
+.file{
+margin-top:10px;
+font-size:14px;
+}
+
+/* ROBOT */
+
+.robotSide img{
+width:260px;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+.card{
+flex-direction:column;
+width:90%;
+text-align:center;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- TOP HEADER -->
+
+<nav>
+<div class="logo">AI Resume Analyzer</div>
+<div>Smart Hiring Assistant</div>
+</nav>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="card">
+
+<div class="left">
+
+<h1>Your AI Interview Partner</h1>
+
+<p>
+Drop your resume below and let AI evaluate your skills,
+structure, and job readiness instantly.
+</p>
+
+<div class="drop" id="dropArea">
+📄 Drag & Drop Resume Here
+</div>
+
+<input type="file" id="fileInput" hidden>
+<div class="file" id="fileName"></div>
+
+<button onclick="analyze()">Analyze Resume</button>
+
+</div>
+
+<div class="robotSide">
+<img src="https://cdn-icons-png.flaticon.com/512/4712/4712109.png">
+</div>
+
+</div>
+
+
+<script>
+
+const drop=document.getElementById("dropArea");
+const input=document.getElementById("fileInput");
+const fileName=document.getElementById("fileName");
+
+drop.onclick=()=>input.click();
+
+input.onchange=(e)=>{
+fileName.textContent=e.target.files[0].name;
+}
+
+function analyze(){
+alert("Next Step: AI backend integration");
+}
+
+</script>
+
+</body>
+</html>
